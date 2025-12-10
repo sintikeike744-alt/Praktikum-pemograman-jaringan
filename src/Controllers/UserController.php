@@ -37,6 +37,8 @@ class UserController extends BaseController{
         $this->ok($repo->update((int)$id,$in['name'],$in['email'],$in['role']));
     }
     public function destroy($id){
+        //only admin can delete users
+        //AuthMiddleware:: admin($this->cfg);
         $repo=new UserRepository($this->cfg);
         $ok=$repo->delete((int)$id);
         $ok?$this->ok(['deleted'=>true]):$this->error(400,'Delete failed');

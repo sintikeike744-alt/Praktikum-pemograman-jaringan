@@ -13,7 +13,8 @@ class HealthController extends BaseController{
             'timestamp' => time()
         ]);
     }
-    public function contract() {
-        include "api-contract.php" ;
+    public function uas() {
+        include "uas.php" ;
     }
 }
+   

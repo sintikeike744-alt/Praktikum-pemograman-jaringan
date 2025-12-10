@@ -23,7 +23,9 @@ $path = '/' . trim(str_replace($base, '', $uri), '/');
 $method = $_SERVER['REQUEST_METHOD'];
 // Routes map
 $routes = [
+    
     ['GET', '/api/v1/version', 'Src\\Controllers\\VersionController@show'],
+     ['GET', '/api/v1/uas', 'Src\\Controllers\\HealtController@uas'],
     ['GET', '/api/v1/contract', 'Src\\Controllers\\HealthController@contract'],
     ['POST', '/api/v1/auth/login', 'Src\\Controllers\\AuthController@login'],
     ['GET', '/api/v1/users', 'Src\\Controllers\\UserController@index'],
